@@ -1,0 +1,215 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+}
+
+/* Crisp Math Rendering for Word OMML Equations */
+.math-expr {
+  font-family: 'Cambria Math', 'Times New Roman', 'Noto Sans Devanagari', serif;
+  display: inline;
+  letter-spacing: 0.01em;
+}
+
+.math-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 3px;
+  line-height: 1.1;
+  font-size: 0.92em;
+}
+
+.math-num {
+  border-bottom: 1px solid currentColor;
+  padding: 0 3px 1px;
+  text-align: center;
+}
+
+.math-den {
+  padding: 1px 3px 0;
+  text-align: center;
+}
+
+.math-sup {
+  font-size: 0.72em;
+  vertical-align: super;
+  line-height: 0;
+}
+
+.math-sub {
+  font-size: 0.72em;
+  vertical-align: sub;
+  line-height: 0;
+}
+
+.math-rad {
+  display: inline-flex;
+  align-items: baseline;
+  margin: 0 2px;
+}
+
+.math-rad-deg {
+  font-size: 0.65em;
+  margin-right: -2px;
+  vertical-align: super;
+}
+
+.math-rad-sym {
+  font-weight: 600;
+  font-size: 1.05em;
+}
+
+.math-rad-body {
+  border-top: 1px solid currentColor;
+  padding: 0 3px;
+  margin-left: -1px;
+}
+
+.math-bar {
+  border-top: 1px solid currentColor;
+  padding-top: 1px;
+}
+
+.math-matrix {
+  display: inline-table;
+  vertical-align: middle;
+  border-left: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  margin: 2px 4px;
+  border-collapse: collapse;
+}
+
+.math-matrix td {
+  padding: 1px 5px;
+  text-align: center;
+}
+
+/* Embedded Images & Tables inside Bilingual Columns — Zero Slicing/Merging Issues */
+.ebook-img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 6px auto;
+  border-radius: 6px;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.ebook-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 6px 0;
+  font-size: 0.9em;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.ebook-table th,
+.ebook-table td {
+  border: 1px solid #cbd5e1;
+  padding: 4px 6px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.ebook-table th {
+  background: #f1f5f9;
+  font-weight: 700;
+}
+
+/* Bilingual Row & Print Architecture */
+.bilingual-row {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.ebook-page-break {
+  page-break-before: always;
+  break-before: page;
+}
+
+.ebook-cover-page {
+  min-height: 272mm;
+  page-break-after: always;
+  break-after: page;
+}
+
+.ebook-index-page {
+  min-height: 255mm;
+  page-break-after: always;
+  break-after: page;
+}
+
+/* Print-Specific Vector PDF Rules */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm 8mm 18mm 8mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-fixed-footer {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 9999 !important;
+  }
+
+  .print-only-fixed-watermark {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 50 !important;
+    pointer-events: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .ebook-canvas-wrapper {
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    border: none !important;
+  }
+
+  .ebook-cover-page {
+    min-height: 266mm !important;
+    border-radius: 0 !important;
+  }
+
+  .bilingual-row {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .promo-banner-block {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  a {
+    text-decoration: none !important;
+  }
+}
