@@ -123,6 +123,12 @@ export const DEFAULT_CONFIG = {
   layoutMode: 'synced', // 'synced' | 'flow'
   fontSize: 11.5,
   lineHeight: 1.5,
+  imageSettings: {
+    smartResize: true,
+    globalScale: 85,
+    maxHeightPx: 260,
+    alignment: 'center'
+  },
   enHeaderLabel: 'ENGLISH MEDIUM',
   hiHeaderLabel: 'हिन्दी माध्यम',
   showIndex: true,

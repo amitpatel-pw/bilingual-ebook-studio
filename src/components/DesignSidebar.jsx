@@ -41,6 +41,12 @@ export default function DesignSidebar({ config, setConfig, chapters, setChapters
     setConfig((prev) => ({ ...prev, watermark: { ...prev.watermark, ...patch } }));
   const updateFooter = (patch) =>
     setConfig((prev) => ({ ...prev, footer: { ...prev.footer, ...patch } }));
+  const updateImageSettings = (patch) =>
+    setConfig((prev) => ({
+      ...prev,
+      imageSettings: { ...(prev.imageSettings || { smartResize: true, globalScale: 85, maxHeightPx: 260, alignment: 'center' }), ...patch }
+    }));
+  const imgCfg = config.imageSettings || { smartResize: true, globalScale: 85, maxHeightPx: 260, alignment: 'center' };
 
   const addBanner = () => {
     const newBanner = {
@@ -244,6 +250,76 @@ export default function DesignSidebar({ config, setConfig, chapters, setChapters
                 />
               </label>
             </div>
+            <div className="space-y-2.5 bg-indigo-50/70 p-3 rounded-xl border border-indigo-200">
+              <div className="flex items-center justify-between">
+                <h3 className="text-xs font-bold uppercase text-indigo-900">
+                  Smart Image Resizer
+                </h3>
+                <label className="flex items-center gap-1.5 text-xs font-bold text-indigo-800 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={imgCfg.smartResize}
+                    onChange={(e) => updateImageSettings({ smartResize: e.target.checked })}
+                    className="rounded text-indigo-600"
+                  />
+                  Auto-Fit
+                </label>
+              </div>
+              <p className="text-[10px] text-indigo-700 leading-snug">
+                {imgCfg.smartResize
+                  ? 'Smart Auto-Fit ON: Automatically adjusts each diagram/image size based on aspect ratio, text length & 50% column width.'
+                  : 'Manual Scale Mode: Uses the global percentage below (or your per-image custom width).'}
+              </p>
+
+              <label className="block text-xs text-slate-700">
+                Global Image Width: <strong>{imgCfg.globalScale}%</strong>
+                <input
+                  type="range"
+                  min="20"
+                  max="100"
+                  step="5"
+                  value={imgCfg.globalScale}
+                  onChange={(e) => updateImageSettings({ globalScale: Number(e.target.value) })}
+                  className="w-full accent-indigo-600"
+                />
+              </label>
+
+              <label className="block text-xs text-slate-700">
+                Smart Max Height Cap: <strong>{imgCfg.maxHeightPx}px</strong>
+                <input
+                  type="range"
+                  min="100"
+                  max="420"
+                  step="10"
+                  value={imgCfg.maxHeightPx}
+                  onChange={(e) => updateImageSettings({ maxHeightPx: Number(e.target.value) })}
+                  className="w-full accent-indigo-600"
+                />
+              </label>
+
+              <div>
+                <span className="text-[11px] font-semibold text-slate-600 block mb-1">
+                  Image Alignment
+                </span>
+                <div className="grid grid-cols-3 gap-1">
+                  {['left', 'center', 'right'].map((al) => (
+                    <button
+                      key={al}
+                      type="button"
+                      onClick={() => updateImageSettings({ alignment: al })}
+                      className={`py-1 text-[11px] font-semibold capitalize rounded-md border ${
+                        imgCfg.alignment === al
+                          ? 'bg-indigo-600 text-white border-indigo-600'
+                          : 'bg-white text-slate-700 border-slate-300'
+                      }`}
+                    >
+                      {al}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
           </div>
         )}
 
